@@ -1,13 +1,20 @@
 {
   "name": "pokedle",
-  "version": "1.9.0",
+  "version": "1.9.0+5",
   "description": "Pokédle is a game heavily inspired by Wordle and LoLdle, in which you have to guess the daily secret pokémon.",
   "homepage": "https://github.com/maxm33/pokedle#readme",
   "repository": "github:maxm33/pokedle",
   "author": "Massimo Monai (https://github.com/maxm33)",
   "license": "MIT",
   "scripts": {
-    "start": "node ./bin/www"
+    "prestart": "npm run assets:companions && npm run assets:manifest",
+    "start": "node ./bin/www",
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check_syntax.js",
+    "lint": "eslint app.js service-worker.js lib routes scripts test eslint.config.js",
+    "assets:manifest": "node scripts/generate_asset_manifest.js",
+    "assets:companions": "node scripts/generate_companion_catalog.js",
+    "assets:check": "node scripts/check_assets.js"
   },
   "dependencies": {
     "axios": "^1.21.1",
@@ -22,5 +29,13 @@
   },
   "overrides": {
     "tmp": "^0.2.7"
+  },
+  "devDependencies": {
+    "eslint": "^10.15.0",
+    "supertest": "^7.1.4"
+  },
+  "allowScripts": {
+    "@firebase/util@1.15.3": true,
+    "protobufjs@7.6.6": true
   }
 }

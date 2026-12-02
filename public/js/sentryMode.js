@@ -1,5 +1,6 @@
 import { auth } from "./auth.js";
 import { getPokemonDisplayName } from "./pokemonNames.js";
+import { STORAGE_KEYS } from "./storageKeys.js";
 
 const feedback = document.getElementById("sentry-feedback");
 const optionsContainer = document.getElementById("sentry-options");
@@ -16,25 +17,45 @@ let nextChallengeTimeout = null;
 
 if (muteButton && audio) {
   // restore state from localStorage
-  const stored = localStorage.getItem("sentry-muted");
+  const stored = localStorage.getItem(STORAGE_KEYS.sentryMuted);
   const shouldMute = stored === "true";
   setAudioMuted(shouldMute);
   if (shouldMute) {
     muteButton.textContent = "🔇";
     muteButton.setAttribute("aria-pressed", "true");
+    document.dispatchEvent(new Event("pokedle:sentry-audio-disabled"));
   } else {
     muteButton.textContent = "🔊";
     muteButton.setAttribute("aria-pressed", "false");
   }
 
   audio.volume = 0.5;
-  audio.play().catch(() => {});
+  if (!shouldMute) {
+    audio.play().catch(() => {});
+  }
+  audio.addEventListener("play", () => {
+    document.dispatchEvent(
+      new CustomEvent("pokedle:exclusive-audio-play", { detail: audio }),
+    );
+  });
+  document.addEventListener("pokedle:exclusive-audio-play", (event) => {
+    if (event.detail !== audio) {
+      audio.pause();
+      setAudioMuted(true);
+      muteButton.textContent = "🔇";
+      muteButton.setAttribute("aria-pressed", "true");
+      localStorage.setItem(STORAGE_KEYS.sentryMuted, "true");
+    }
+  });
   muteButton.addEventListener("click", () => {
     const muted = !audio.muted;
     setAudioMuted(muted);
+    if (!muted) {
+      audio.play().catch(() => {});
+    }
     muteButton.textContent = muted ? "🔇" : "🔊";
     muteButton.setAttribute("aria-pressed", muted ? "true" : "false");
-    localStorage.setItem("sentry-muted", muted ? "true" : "false");
+    localStorage.setItem(STORAGE_KEYS.sentryMuted, muted ? "true" : "false");
   });
 }
 
@@ -212,8 +233,8 @@ function playFeedbackSound(type) {
   feedbackAudio.currentTime = 0;
   feedbackAudio.src =
     type === "correct"
-      ? "/public/audio/correct_footprint_SE.mp3"
-      : "/public/audio/wrong_footprint_SE.mp3";
+      ? "/public/audio/correct_footprint_SE.opus"
+      : "/public/audio/wrong_footprint_SE.opus";
   feedbackAudio.load();
   feedbackAudio.play().catch(() => {});
 }

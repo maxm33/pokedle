@@ -276,9 +276,16 @@ export function createShopRenderer({ elements, getState, filters, getPokedollars
     if (activeSection === "inventory") {
       orderedItems = orderShopInventory(orderedItems);
     }
-    orderedItems.forEach((item, index) => {
-      item.style.order = String(index);
-    });
+    if (activeSort === "default" && activeSection !== "inventory") {
+      shopItems.forEach((item) => {
+        if (item.style.order) item.style.order = "";
+      });
+    } else {
+      orderedItems.forEach((item, index) => {
+        const order = String(index);
+        if (item.style.order !== order) item.style.order = order;
+      });
+    }
 
     emptyState.hidden = visibleCount > 0;
     if (visibleCount === 0) {
