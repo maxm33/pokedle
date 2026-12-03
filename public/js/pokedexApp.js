@@ -251,6 +251,10 @@ async function initializePokedex() {
     elements.sprite.src = getPokemonAnimationUrl(record.name, showShiny);
     elements.sprite.alt =
       `${record.displayName}${showShiny ? " (Shiny)" : ""}`;
+    elements.shinyToggle.setAttribute("aria-pressed", String(showShiny));
+    elements.shinyToggle.textContent = showShiny
+      ? "Show base sprite"
+      : "Show shiny sprite";
   });
   for (const filter of [
     elements.hideUndiscovered,

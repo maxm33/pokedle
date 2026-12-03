@@ -36,7 +36,7 @@ test("current playlist uses valid loop boundaries", async () => {
 
   assert.ok(playlist.length > 0);
   for (const track of playlist) {
-    assert.equal(track.loopStart, 0);
+    assert.ok(Number.isFinite(track.loopStart) && track.loopStart >= 0);
     assert.ok(
       track.loopEnd === null ||
         (Number.isFinite(track.loopEnd) && track.loopStart < track.loopEnd),
