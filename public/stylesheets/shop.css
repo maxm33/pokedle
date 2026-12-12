@@ -291,18 +291,14 @@
   position: relative;
   transition:
     border-color 150ms ease,
-    transform 150ms ease;
+    box-shadow 150ms ease;
 }
 .shop-item:hover {
   border-color: #facc15;
-  transform: translateY(-3px);
+  box-shadow: 0 7px 14px rgb(0 0 0 / 25%);
 }
 .shop-item[hidden] {
   display: none;
-}
-.shop-grid.is-request-pending .shop-item-action:disabled,
-.shop-grid.is-request-pending .shop-item-sell:disabled {
-  opacity: 1;
 }
 .shop-image-frame {
   align-items: center;

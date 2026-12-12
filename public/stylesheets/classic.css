@@ -70,6 +70,13 @@
 .wrong-lower {
   background-color: #ff6666;
 }
+.wrong,
+.correct,
+.partial,
+.wrong-higher,
+.wrong-lower {
+  cursor: pointer;
+}
 .wrong-higher {
   background-image: url("../images/classic/wrong-higher.webp");
   background-size: cover;
@@ -83,6 +90,72 @@
 }
 .partial {
   background-color: #ffdb4d;
+}
+.answer-info-box {
+  align-items: center;
+  border: 0.12em solid rgba(255, 255, 255, 0.9);
+  border-radius: 0.55em;
+  box-shadow: 0 0.25em 0.8em rgba(0, 0, 0, 0.45);
+  display: none;
+  flex-direction: column;
+  font-size: 0.58em;
+  gap: 0.25em;
+  left: 50%;
+  line-height: 1.25;
+  padding: 0.55em 0.65em;
+  position: absolute;
+  bottom: calc(100% + 0.55em);
+  text-align: center;
+  transform: translateX(-50%);
+  width: 8.8em;
+  z-index: 50;
+}
+.answer-info-box.is-open {
+  display: flex;
+}
+.answer-info-box::after {
+  border-left: 0.45em solid transparent;
+  border-right: 0.45em solid transparent;
+  border-top: 0.55em solid var(--answer-info-background);
+  content: "";
+  left: var(--answer-info-arrow-left, 50%);
+  position: absolute;
+  top: 100%;
+  transform: translateX(-50%);
+}
+.answer-info-box span {
+  color: inherit;
+}
+.answer-info-status {
+  border-top: 0.08em solid rgba(255, 255, 255, 0.55);
+  padding-top: 0.25em;
+  width: 100%;
+}
+.correct .answer-info-box {
+  --answer-info-background: #8cff66;
+  background-color: #8cff66;
+  color: #173d10;
+}
+.partial .answer-info-box {
+  --answer-info-background: #ffdb4d;
+  background-color: #ffdb4d;
+  color: #5b4700;
+}
+.wrong .answer-info-box,
+.wrong-higher .answer-info-box,
+.wrong-lower .answer-info-box {
+  --answer-info-background: #ff6666;
+  background-color: #ff6666;
+  color: #4f1212;
+}
+.answer-info-align-start .answer-info-box {
+  left: 0;
+  transform: none;
+}
+.answer-info-align-end .answer-info-box {
+  left: auto;
+  right: 0;
+  transform: none;
 }
 .habitat {
   height: 36px;
