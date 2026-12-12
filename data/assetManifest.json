@@ -18441,8 +18441,8 @@
   },
   {
     "path": "/public/js/classicAppState.js",
-    "bytes": 9172,
-    "sha256": "d4a6ee1e3990ad215863f202dd33602f518f90abd65ba28e6759e0fba7023f66"
+    "bytes": 9295,
+    "sha256": "4df12addfa2556ed36f25da9a44aadb9466ce03099b224358669f4e719ba3cf9"
   },
   {
     "path": "/public/js/classicGameClock.js",
@@ -18486,8 +18486,8 @@
   },
   {
     "path": "/public/js/musicPlayer.js",
-    "bytes": 29209,
-    "sha256": "313392d0882cc88226e7fedf9b4de0f15a7a87891a300353f0c4ffdfca52877a"
+    "bytes": 30967,
+    "sha256": "5647529c1fad4c845ea563f99da5524be9d9b50d62ac7ae96933c078775c1099"
   },
   {
     "path": "/public/js/notificationCarousel.js",
@@ -18621,8 +18621,8 @@
   },
   {
     "path": "/public/stylesheets/classic.css",
-    "bytes": 4171,
-    "sha256": "4f3412147c0f572e95e50161eb00012656c261df40b30bffe17d3864833fb693"
+    "bytes": 4511,
+    "sha256": "a246e6d14ac572495a100ee26aacd798b1efde6685297a5d6753436c54ce4bf8"
   },
   {
     "path": "/public/stylesheets/game.css",
