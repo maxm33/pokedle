@@ -1,5 +1,6 @@
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { animateFadeIn } from "./uiAnimations.js";
+import { STORAGE_KEYS } from "./storageKeys.js";
 
 export function initializeAuthNavigation(auth) {
   const logImage = document.getElementById("login-img");
@@ -24,13 +25,16 @@ export function initializeAuthNavigation(auth) {
       displayedAuthState = authState;
       document.documentElement.dataset.authState = authState;
       try {
-        sessionStorage.setItem("pokedleAuthState", authState);
+        sessionStorage.setItem(STORAGE_KEYS.authState, authState);
       } catch (error) {
         console.error("Failed to cache navigation state:", error);
       }
 
       if (loginButton && logImage && rankingButton) {
         loginButton.style.backgroundColor = user ? "#ff6666" : "#8cff66";
+        const loginLabel = user ? "Sign out" : "Sign in";
+        loginButton.setAttribute("aria-label", loginLabel);
+        loginButton.title = loginLabel;
         logImage.src = user
           ? "/public/images/misc/logout.webp"
           : "/public/images/misc/login.webp";

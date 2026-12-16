@@ -177,7 +177,7 @@ html[data-account-rate-limited="true"] #login-button {
   border-radius: 0.75em;
   color: #111;
   line-height: 1;
-  padding: 0.12em 0.42em;
+  padding: 0.2em 0.5em;
   font-size: 0.7em;
   position: absolute;
   right: -10%;
@@ -188,7 +188,11 @@ html[data-account-rate-limited="true"] #login-button {
   align-items: stretch;
   animation: fadeIn 1.5s;
   background:
-    radial-gradient(ellipse at 92% 8%, rgba(245, 219, 148, 0.23), transparent 34%),
+    radial-gradient(
+      ellipse at 92% 8%,
+      rgba(245, 219, 148, 0.23),
+      transparent 34%
+    ),
     linear-gradient(110deg, #f8f0d7 0 54%, #183b43 54% 100%);
   border: 2px solid #d5b66b;
   border-radius: 0.7em;
@@ -323,11 +327,17 @@ html[data-account-rate-limited="true"] #login-button {
   z-index: 3;
 }
 .status-seal {
-  background:
-    linear-gradient(to bottom, #e3000f 0 45%, #222224 45% 55%, #f8f0d7 55% 100%);
+  background: linear-gradient(
+    to bottom,
+    #e3000f 0 45%,
+    #222224 45% 55%,
+    #f8f0d7 55% 100%
+  );
   border: 1px solid #835d32;
   border-radius: 50%;
-  box-shadow: 0 0 0 2px rgba(248, 240, 215, 0.9), 0 1px 5px #12282a;
+  box-shadow:
+    0 0 0 2px rgba(248, 240, 215, 0.9),
+    0 1px 5px #12282a;
   height: 0.82em;
   position: relative;
   width: 0.82em;
@@ -511,4 +521,12 @@ html[data-account-rate-limited="true"] #login-button {
 }
 #subtitle {
   font-size: 1.3em;
+}
+:root {
+  --pokedle-primary-green: #8cff66;
+  --pokedle-primary-red: #ff6666;
+  --pokedle-panel-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.25);
+  --pokedle-panel-radius: 0.5rem;
+  --pokedle-transition-fast: 150ms ease;
+  --pokedle-transition-medium: 300ms ease;
 }

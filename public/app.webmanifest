@@ -1,5 +1,6 @@
 {
   "name": "Pokédle",
+  "description": "Pokédle is a game heavily inspired by Wordle and LoLdle, in which you have to guess the daily secret pokémon.",
   "display": "standalone",
   "scope": "/",
   "start_url": "/",

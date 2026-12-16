@@ -10,26 +10,6 @@ function showAuthError(message) {
   }
 }
 
-async function syncAppVersion() {
-  const storedVersion = localStorage.getItem("pokedleAppVersion");
-  if (storedVersion)
-    axios.defaults.headers.common["X-Client-Version"] = storedVersion;
-
-  try {
-    const response = await axios.get("/app/version", {
-      headers: storedVersion ? { "X-Client-Version": storedVersion } : {},
-    });
-    const version = response.data?.version;
-    if (!version) return;
-    localStorage.setItem("pokedleAppVersion", version);
-    axios.defaults.headers.common["X-Client-Version"] = version;
-  } catch (error) {
-    console.error("Could not synchronize the app version:", error);
-  }
-}
-
-await syncAppVersion();
-
 let config;
 try {
   const response = await axios.get("/env/fb");

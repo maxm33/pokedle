@@ -1,4 +1,5 @@
 import { pokemons } from "./pokemons.js";
+import { STORAGE_KEYS } from "./storageKeys.js";
 import { auth } from "./auth.js";
 import { getPokemonDisplayName, getPokemonSlug } from "./pokemonNames.js";
 import {
@@ -34,7 +35,7 @@ async function revealTodaysPokemon(history) {
   await auth.authStateReady();
   try {
     const guestId = localStorage
-      .getItem("userID")
+      .getItem(STORAGE_KEYS.classicUserId)
       ?.replace(/^["']|["']$/g, "");
     const token = auth.currentUser
       ? await auth.currentUser.getIdToken()
@@ -250,6 +251,10 @@ async function initializePokedex() {
     elements.sprite.src = getPokemonAnimationUrl(record.name, showShiny);
     elements.sprite.alt =
       `${record.displayName}${showShiny ? " (Shiny)" : ""}`;
+    elements.shinyToggle.setAttribute("aria-pressed", String(showShiny));
+    elements.shinyToggle.textContent = showShiny
+      ? "Show base sprite"
+      : "Show shiny sprite";
   });
   for (const filter of [
     elements.hideUndiscovered,

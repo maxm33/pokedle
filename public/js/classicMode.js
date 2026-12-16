@@ -13,9 +13,6 @@ import {
 import { manageGameState } from "./classicGameClock.js";
 import { initializeClassicPlayerAccess } from "./classicPlayerAccess.js";
 
-// request for browser notifications
-if ("Notification" in window) Notification.requestPermission();
-
 const updateClassicEventNotifications = initializeClassicEventNotifications();
 const timer = document.getElementById("timer");
 const textbar = document.getElementById("textbar");
@@ -38,13 +35,22 @@ const userID = classicState.getUserID();
 axios
   .get("/classic/state")
   .then((res) => {
-    manageGameState(res.data[0], res.data[1], {
+    const classicClock = manageGameState(res.data[0], res.data[1], {
       classicState,
       timer,
       titles: containertitles,
       animateFadeIn,
-      sendNotification,
     });
+    window.addEventListener(
+      "pagehide",
+      () => classicClock?.destroy(),
+      { once: true },
+    );
+    document.dispatchEvent(
+      new CustomEvent("pokedle:classic-game-ready", {
+        detail: { gameId: classicState.getGameID() },
+      }),
+    );
     updateClassicEventNotifications(res.data[3], res.data[4], res.data[5]);
     stateLoading.hidden = true;
   })
@@ -124,6 +130,11 @@ async function submitGuess(guess, inputElement = textbar) {
 }
 
 function onVictory(tries, pokemon, shiny, pokedollarsEarned) {
+  document.dispatchEvent(
+    new CustomEvent("pokedle:classic-victory", {
+      detail: { gameId: classicState.getGameID() },
+    }),
+  );
   showClassicVictory({
     tries,
     pokemon,
@@ -131,22 +142,11 @@ function onVictory(tries, pokemon, shiny, pokedollarsEarned) {
     pokedollarsEarned,
     signedIn: Boolean(auth.currentUser),
   });
-  const audio = new Audio("public/audio/classic_victory_ost.mp3");
+  const audio = new Audio("public/audio/classic_victory_ost.opus");
   audio.volume = 0.1;
   audio.play();
 }
 
 function isAndroidDevice() {
   return /android/i.test(navigator.userAgent || "");
-}
-
-function sendNotification(message) {
-  if ("Notification" in window)
-    Notification.requestPermission().then((permission) => {
-      if (permission === "granted")
-        new Notification("Pokédle", {
-          body: message,
-          icon: "/public/images/icons/icon-192x192.webp",
-        });
-    });
 }
