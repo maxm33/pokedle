@@ -134,6 +134,10 @@ if (player) {
     });
   }
 
+  function clearMediaSessionPositionState() {
+    mediaSession?.setPositionState?.();
+  }
+
   function setMediaSessionActionHandler(action, handler) {
     if (!mediaSession?.setActionHandler) {
       return;
@@ -728,6 +732,7 @@ if (player) {
     resetOakDance();
     currentTrackIndex = (index + shuffledTracks.length) % shuffledTracks.length;
     const track = shuffledTracks[currentTrackIndex];
+    clearMediaSessionPositionState();
     updateMediaSessionMetadata(track);
     oakDanceTrackActive = track.filename === oakDanceTrackFilename;
     const loadId = ++trackLoadId;
@@ -772,6 +777,7 @@ if (player) {
         resumeTime > 0 && Number.isFinite(duration)
           ? Math.min(resumeTime, Math.max(0, duration - 0.1))
           : resumeTime;
+      updateMediaSessionMetadata(track);
       scheduleOakDance(duration, seekTime);
       targetAudio.currentTime = seekTime;
       updateMediaSessionPositionState();
@@ -978,6 +984,7 @@ if (player) {
 
       isAudioPlaying = true;
       scheduleLoopCheck(audioElement);
+      updateMediaSessionMetadata(shuffledTracks[currentTrackIndex]);
       updatePlayButton();
       updateMascotPlaybackState();
     });
@@ -1014,7 +1021,6 @@ if (player) {
       }
 
       updateMediaSessionPositionState();
-      const track = shuffledTracks[currentTrackIndex];
       if (
         !audioElement.paused &&
         !audioElement.ended &&

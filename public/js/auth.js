@@ -5,10 +5,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { auth } from "./firebaseClient.js";
 import { initializeAuthNavigation } from "./authNavigation.js";
-import {
-  ACCOUNT_RATE_LIMIT_STORAGE_KEY,
-  initializeAuthRateLimit,
-} from "./authRateLimit.js";
+import { initializeAuthRateLimit } from "./authRateLimit.js";
 import { initializeProfileNameEditor } from "./profileNameEditor.js";
 import { STORAGE_KEYS } from "./storageKeys.js";
 
@@ -17,7 +14,7 @@ export { auth };
 const provider = new GoogleAuthProvider();
 const { loginButton, unsubscribe } = initializeAuthNavigation(auth);
 const rateLimit = initializeAuthRateLimit(loginButton);
-initializeProfileNameEditor(auth);
+initializeProfileNameEditor(auth, rateLimit.showToast);
 
 loginButton?.addEventListener("click", async () => {
   await auth.authStateReady();
@@ -41,7 +38,10 @@ loginButton?.addEventListener("click", async () => {
         try {
           localStorage.setItem(STORAGE_KEYS.accountRateLimit, String(until));
         } catch (storageError) {
-          console.error("Failed to save account rate limit state:", storageError);
+          console.error(
+            "Failed to save account rate limit state:",
+            storageError,
+          );
         }
         rateLimit.applyAccountRateLimit(until);
 

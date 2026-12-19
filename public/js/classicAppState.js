@@ -212,7 +212,7 @@ function attachAnswerInfo(card, value, status) {
           item && typeof item === "object" ? item.name || item[0] : item,
         )
         .filter(Boolean)
-        .join(" / ");
+        .join("\n");
     if (answerValue && typeof answerValue === "object")
       return answerValue.name || answerValue.hex || "";
     return answerValue === true
@@ -237,6 +237,7 @@ function attachAnswerInfo(card, value, status) {
       box.setAttribute("role", "tooltip");
 
       const valueText = document.createElement("span");
+      valueText.className = "answer-info-value";
       valueText.textContent = getDisplayValue(value);
       const statusText = document.createElement("span");
       statusText.className = "answer-info-status";

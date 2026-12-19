@@ -45,7 +45,7 @@ async function revealTodaysPokemon(history) {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
     history[secretIndex].pokemon = response.data.pokemon;
-  } catch (error) {
+  } catch {
     history.splice(secretIndex, 1);
   }
 }
@@ -105,21 +105,26 @@ async function initializePokedex() {
   let visibleRecords = [];
   let currentIndex = -1;
   let showShiny = false;
+  let shinyRevealTimeout = null;
   const visibleRecordsCache = new Map();
 
   const elements = {
     generation: document.getElementById("dex-generation"),
     description: document.getElementById("dex-description"),
+    descriptionText: document.getElementById("dex-description-text"),
     status: document.getElementById("dex-status"),
     guesses: document.getElementById("dex-guesses"),
     date: document.getElementById("dex-date"),
     discovered: document.getElementById("dex-discovered"),
+    screen: document.querySelector(".dex-main-screen"),
     sprite: document.getElementById("dex-sprite"),
     new: document.getElementById("dex-new"),
     position: document.getElementById("dex-entry-position"),
     previous: document.getElementById("dex-previous"),
     next: document.getElementById("dex-next"),
     shinyToggle: document.getElementById("dex-shiny-toggle"),
+    baseSpriteToggle: document.getElementById("dex-base-toggle"),
+    shinySpriteToggle: document.getElementById("dex-shiny-toggle-button"),
     hideUndiscovered: document.getElementById("hide-undiscovered"),
     sortLatest: document.getElementById("sort-latest"),
     shinyOnly: document.getElementById("shiny-only"),
@@ -150,6 +155,104 @@ async function initializePokedex() {
     return filtered;
   }
 
+  function fitDescription() {
+    const description = elements.description;
+    const text = elements.descriptionText;
+    text.style.removeProperty("font-size");
+    const baseFontSize = Number.parseFloat(getComputedStyle(text).fontSize);
+    const minimumFontSize = baseFontSize * 0.6;
+    let fontSize = baseFontSize;
+
+    while (
+      description.scrollHeight > description.clientHeight &&
+      fontSize > minimumFontSize
+    ) {
+      fontSize = Math.max(minimumFontSize, fontSize - 1);
+      text.style.fontSize = `${fontSize}px`;
+    }
+  }
+
+  function clearShinyReveal() {
+    if (shinyRevealTimeout !== null) {
+      window.clearTimeout(shinyRevealTimeout);
+      shinyRevealTimeout = null;
+    }
+
+    elements.screen.classList.remove("dex-shiny-reveal");
+    elements.sprite.classList.remove("dex-sprite-reveal");
+    elements.screen
+      .querySelectorAll(".dex-shiny-particle")
+      .forEach((particle) => particle.remove());
+  }
+
+  function showShinyReveal() {
+    clearShinyReveal();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    elements.screen.classList.add("dex-shiny-reveal");
+    elements.sprite.classList.add("dex-sprite-reveal");
+    const colors = ["#fff0a0", "#ffe05b", "#fff", "#d99cff"];
+    for (let index = 0; index < 9; index += 1) {
+      const particle = document.createElement("span");
+      const angle = (Math.PI * 2 * index) / 9;
+      const distance = 55 + (index % 3) * 15;
+      particle.className = "dex-shiny-particle";
+      particle.textContent = index % 3 === 0 ? "✦" : "✧";
+      particle.style.setProperty(
+        "--spark-x",
+        `${Math.cos(angle) * distance}px`,
+      );
+      particle.style.setProperty(
+        "--spark-y",
+        `${Math.sin(angle) * distance}px`,
+      );
+      particle.style.setProperty(
+        "--spark-color",
+        colors[index % colors.length],
+      );
+      particle.style.setProperty("--spark-delay", `${(index % 3) * 35}ms`);
+      elements.screen.append(particle);
+    }
+
+    shinyRevealTimeout = window.setTimeout(clearShinyReveal, 1100);
+  }
+
+  function updateShinyToggle(hasShiny, animateShiny = false) {
+    const shinySelected = hasShiny && showShiny;
+    elements.shinyToggle.hidden = !hasShiny;
+    elements.baseSpriteToggle.setAttribute(
+      "aria-pressed",
+      String(!shinySelected),
+    );
+    elements.shinySpriteToggle.setAttribute(
+      "aria-pressed",
+      String(shinySelected),
+    );
+    elements.screen.classList.toggle("dex-shiny-theme", shinySelected);
+
+    if (shinySelected && animateShiny) {
+      showShinyReveal();
+    } else if (!shinySelected) {
+      clearShinyReveal();
+    }
+  }
+
+  function setSpriteVariant(shiny) {
+    const record = visibleRecords[currentIndex];
+    if (!record?.history?.shiny || showShiny === shiny) {
+      return;
+    }
+
+    const wasShiny = showShiny;
+    showShiny = shiny;
+    elements.sprite.src = getPokemonAnimationUrl(record.name, showShiny);
+    elements.sprite.alt =
+      `${record.displayName}${showShiny ? " (Shiny)" : ""}`;
+    updateShinyToggle(true, !wasShiny && showShiny);
+  }
+
   function renderRecord() {
     const record = visibleRecords[currentIndex];
     const hasRecord = record !== undefined;
@@ -165,8 +268,8 @@ async function initializePokedex() {
       pokemonLink.classList.remove("dex-unknown-text");
       pokemonLink.textContent = "No Pokémon match these filters";
       elements.generation.textContent = "";
-      elements.description.textContent = "";
-      elements.description.classList.remove("dex-unknown-text");
+      elements.descriptionText.textContent = "";
+      elements.descriptionText.classList.remove("dex-unknown-text");
       elements.status.textContent = "No matching entries";
       elements.guesses.textContent = "—";
       elements.date.textContent = "—";
@@ -174,19 +277,20 @@ async function initializePokedex() {
       elements.sprite.alt = "";
       elements.new.hidden = true;
       elements.position.textContent = "0 / 0";
-      elements.shinyToggle.hidden = true;
+      updateShinyToggle(false);
       return;
     }
 
     const entry = record.history;
     const shiny = entry?.shiny === true;
     const date = record.historyDate;
+    const wasShiny = showShiny;
     showShiny = elements.shinyOnly.checked && shiny;
     const pokemonLink = document.getElementById("dex-pokemon-link");
     document.getElementById("dex-pokemon-number").textContent =
       `#${String(record.id).padStart(3, "0")}`;
     pokemonLink.classList.toggle("dex-unknown-text", !entry);
-    elements.description.classList.toggle("dex-unknown-text", !entry);
+    elements.descriptionText.classList.toggle("dex-unknown-text", !entry);
     pokemonLink.textContent = entry
       ? record.displayName
       : record.displayName.toLowerCase();
@@ -197,9 +301,10 @@ async function initializePokedex() {
     }
     elements.generation.textContent = getPokemonGeneration(record.id);
     const description = descriptions.get(normalizeName(record.name));
-    elements.description.textContent = entry
+    elements.descriptionText.textContent = entry
       ? description
       : description.toLowerCase();
+    fitDescription();
     elements.status.textContent = entry ? "Discovered" : "Not discovered";
     elements.guesses.textContent = entry ? String(entry.timesGuessed) : "—";
     elements.date.textContent = entry?.date || "—";
@@ -207,16 +312,14 @@ async function initializePokedex() {
     elements.sprite.src = entry
       ? getPokemonAnimationUrl(record.name, showShiny)
       : "/public/images/sprites/unknown.webp";
-    elements.sprite.alt = entry ? record.displayName : "Undiscovered Pokémon";
+    elements.sprite.alt = entry
+      ? `${record.displayName}${showShiny ? " (Shiny)" : ""}`
+      : "Undiscovered Pokémon";
     elements.new.hidden =
       !(entry?.timesGuessed === 1 && latestDate !== null && date === latestDate);
     elements.position.textContent =
       `${currentIndex + 1} / ${visibleRecords.length}`;
-    elements.shinyToggle.hidden = !shiny;
-    elements.shinyToggle.setAttribute("aria-pressed", String(showShiny));
-    elements.shinyToggle.textContent = showShiny
-      ? "Show base sprite"
-      : "Show shiny sprite";
+    updateShinyToggle(shiny, !wasShiny && showShiny);
   }
 
   function updateVisibleRecords(resetToFirst = false) {
@@ -244,18 +347,13 @@ async function initializePokedex() {
 
   elements.previous.addEventListener("click", () => navigate(-1));
   elements.next.addEventListener("click", () => navigate(1));
-  elements.shinyToggle.addEventListener("click", () => {
-    const record = visibleRecords[currentIndex];
-    if (!record?.history?.shiny) return;
-    showShiny = !showShiny;
-    elements.sprite.src = getPokemonAnimationUrl(record.name, showShiny);
-    elements.sprite.alt =
-      `${record.displayName}${showShiny ? " (Shiny)" : ""}`;
-    elements.shinyToggle.setAttribute("aria-pressed", String(showShiny));
-    elements.shinyToggle.textContent = showShiny
-      ? "Show base sprite"
-      : "Show shiny sprite";
-  });
+  window.addEventListener("resize", fitDescription);
+  elements.baseSpriteToggle.addEventListener("click", () =>
+    setSpriteVariant(false),
+  );
+  elements.shinySpriteToggle.addEventListener("click", () =>
+    setSpriteVariant(true),
+  );
   for (const filter of [
     elements.hideUndiscovered,
     elements.sortLatest,
