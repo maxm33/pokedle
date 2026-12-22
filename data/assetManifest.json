@@ -2031,13 +2031,13 @@
   },
   {
     "path": "/public/images/animations/giratina.gif",
-    "bytes": 122197,
-    "sha256": "e508a035b1b9b8dfb1b51af5e2581228fc58e304d4b71060420edd77ea22c941"
+    "bytes": 37736,
+    "sha256": "6164ff5a9282cb35b31cc10ff2fe6cff944f15d1154b713776d6ba258cc85697"
   },
   {
     "path": "/public/images/animations/giratina_shiny.gif",
-    "bytes": 123371,
-    "sha256": "52da4982fa1877ff969b6b7a0a7bf8e0007b5261b44b6a39cb272db03bd74030"
+    "bytes": 37736,
+    "sha256": "d9761b6a554de16bc8e9dfe3c2ddfc11cbdff6271fbb0d083384b9d6b3e583e8"
   },
   {
     "path": "/public/images/animations/glaceon.gif",
@@ -6775,9 +6775,14 @@
     "sha256": "462b51306dfcbbea84a492ab9e4e2678b9e9d99481e44c4d1796fe5167f0598a"
   },
   {
+    "path": "/public/images/misc/DJ-Pika-santa.gif",
+    "bytes": 350827,
+    "sha256": "f70d2418455fba43ba7344fa9a50cc3e1d3ebcc7f0791af638993ad111bfe340"
+  },
+  {
     "path": "/public/images/misc/DJ-Pika.gif",
-    "bytes": 353132,
-    "sha256": "fe060755f44d580c6107a52eb27c71255803e8c64662d82597132c89d55d9311"
+    "bytes": 321769,
+    "sha256": "feb3c2131cbf714d0352ea1e7867967fcccf468c30bfc21c57e23a7d607bea4a"
   },
   {
     "path": "/public/images/misc/filter.webp",
@@ -6811,8 +6816,8 @@
   },
   {
     "path": "/public/images/misc/professor-oak-dance.gif",
-    "bytes": 771914,
-    "sha256": "294c79e3a83ff6882eb64f6415ab0903563b9d234e6b89c3225d4277646c6e8c"
+    "bytes": 683645,
+    "sha256": "22af00a0df70b618693e5cbf412fc9e86b408957eb933160a4ff5a04f7119708"
   },
   {
     "path": "/public/images/misc/profile.webp",
@@ -6833,6 +6838,16 @@
     "path": "/public/images/misc/shop.webp",
     "bytes": 1050,
     "sha256": "cffb6d70ad7e00eba696fb8cd229aa60f9c0453c87c02c23180329a8db8f07a0"
+  },
+  {
+    "path": "/public/images/misc/snow_desktop.gif",
+    "bytes": 2605731,
+    "sha256": "3a1843820ea7deab107f6f28853a9378f4744b9171235bb9e6ce112487df66d6"
+  },
+  {
+    "path": "/public/images/misc/snow_mobile.gif",
+    "bytes": 3202861,
+    "sha256": "011c3ee3b3144f447b6da846a58dcc92c9443d83364ec0d6035381dc04ab7a05"
   },
   {
     "path": "/public/images/sentry/footprint-grate-frame.png",
@@ -13916,8 +13931,8 @@
   },
   {
     "path": "/public/images/sprites/Giratina_shiny.webp",
-    "bytes": 3416,
-    "sha256": "11fd5ab8cd6dca3f42574012fa2c8d0cd39ef669f37db86c8d84e573129ed738"
+    "bytes": 1668,
+    "sha256": "4b5f3f7450fd68817184e2d7a8bbe9de2125e45002695fecd94b6f218f786438"
   },
   {
     "path": "/public/images/sprites/Glaceon.webp",
@@ -18426,8 +18441,8 @@
   },
   {
     "path": "/public/js/auth.js",
-    "bytes": 2755,
-    "sha256": "4cb10fdfd8a203002ea5e181212e6c8124d12568db72cb308476b24635a5d24a"
+    "bytes": 2776,
+    "sha256": "0cc9984816536eb8b9f56220324d690a0a94804a163c81f44a146a8a4d627551"
   },
   {
     "path": "/public/js/authNavigation.js",
@@ -18436,13 +18451,13 @@
   },
   {
     "path": "/public/js/authRateLimit.js",
-    "bytes": 3687,
-    "sha256": "71983c76f2dffcfb438b53d15eb39cbcab0c17a3eeb375626789b1a8ba21311c"
+    "bytes": 3723,
+    "sha256": "f0f9e79cf1738fae319e35c42a381349d692f9a2b698689a73fe219230c01cd7"
   },
   {
     "path": "/public/js/classicAppState.js",
-    "bytes": 9295,
-    "sha256": "4df12addfa2556ed36f25da9a44aadb9466ce03099b224358669f4e719ba3cf9"
+    "bytes": 9344,
+    "sha256": "e988bd5caedbd5d8f78d1a4bdc0c8ab0d4ba008a81993c0cef4140bbd224a2b4"
   },
   {
     "path": "/public/js/classicGameClock.js",
@@ -18486,8 +18501,8 @@
   },
   {
     "path": "/public/js/musicPlayer.js",
-    "bytes": 34309,
-    "sha256": "af1bcd775d7b2a2cee43ce6cbdefcafc56cd963d3a6c24f8231894fe8fee2819"
+    "bytes": 36503,
+    "sha256": "a9c4e02be6adc83689eb7206f468ccb3a267a1c179e14a65c96ce61162f597fa"
   },
   {
     "path": "/public/js/notificationCarousel.js",
@@ -18496,8 +18511,8 @@
   },
   {
     "path": "/public/js/pokedexApp.js",
-    "bytes": 10578,
-    "sha256": "3a52460b6e00216fba6371d1a8ce936aadd911c3f92c3f33068ccf29b30e5010"
+    "bytes": 13732,
+    "sha256": "e069f3f4722120c512901d0f638178896c7fba34e5dc43245d48b8022d18d3a1"
   },
   {
     "path": "/public/js/pokedexData.js",
@@ -18531,8 +18546,8 @@
   },
   {
     "path": "/public/js/profileNameEditor.js",
-    "bytes": 2775,
-    "sha256": "c2c4b6680b4105bd300afd25569bdeb3ba2640aed972fc2b9c774e6dd9f12b1e"
+    "bytes": 2569,
+    "sha256": "97beab73ca9cbaa4eee0984765cea87314a78ba7722f4a9b60aece1212751fc6"
   },
   {
     "path": "/public/js/profilePage.js",
@@ -18571,8 +18586,8 @@
   },
   {
     "path": "/public/js/shop.js",
-    "bytes": 7726,
-    "sha256": "216bc2259320b1d7517187d3dec7b79f5abaa31649b272c94d6d4af242ead6ba"
+    "bytes": 7814,
+    "sha256": "265dcbc83dd114fa0faef190de75afe0de800d103f5503cb130cc874583fec12"
   },
   {
     "path": "/public/js/shopApi.js",
@@ -18601,8 +18616,8 @@
   },
   {
     "path": "/public/js/shopRenderer.js",
-    "bytes": 10947,
-    "sha256": "ac72a15102ccf0a17e8a3dfdcb94d9825f258cfb060e230a2961a31dc998c61a"
+    "bytes": 11891,
+    "sha256": "01af3cd8611fe493acddfcf2b0da81e333e40ee314b9b8eb3bd6f2435f385541"
   },
   {
     "path": "/public/js/storageKeys.js",
@@ -18616,13 +18631,13 @@
   },
   {
     "path": "/public/stylesheets/base.css",
-    "bytes": 11463,
-    "sha256": "6b6e189c38de478c41e61b2d423201374da09ec3414b83adcc5fd95345f2e73f"
+    "bytes": 11776,
+    "sha256": "1754a38288fbe3fd516ee57327619d71c732a52f3891bca651da16a4514b3015"
   },
   {
     "path": "/public/stylesheets/classic.css",
-    "bytes": 4535,
-    "sha256": "d195dd259da82a6f1a66812ed90bd47b52847bdf8057fe59390b0a06e6535e2b"
+    "bytes": 4586,
+    "sha256": "4b6941bc3cc66c504402fb6bf2ae5511b14c3c137021af94da82cfe8795901be"
   },
   {
     "path": "/public/stylesheets/game.css",
@@ -18636,8 +18651,8 @@
   },
   {
     "path": "/public/stylesheets/pokedex.css",
-    "bytes": 8808,
-    "sha256": "fcdd6fb68fa0afa4d6f2b5d9af48222202fd21824a4e1ffab23bfc1249d5c0c8"
+    "bytes": 14160,
+    "sha256": "39e18d58cbe7273c7ec3cd4aafada86198854826cad3fa17ff7347d9919fec7a"
   },
   {
     "path": "/public/stylesheets/profile-account.css",
@@ -18666,7 +18681,7 @@
   },
   {
     "path": "/public/stylesheets/shop.css",
-    "bytes": 14932,
-    "sha256": "5e343b40098de315cea8ae5bfe9adc630573b568bda0c8c26cc3148f60fc78a4"
+    "bytes": 15313,
+    "sha256": "9127bfdcb0cf4fa9bb6ece3cde20d859092b823334742bb891595a24bedd8c8d"
   }
 ]

@@ -10,6 +10,7 @@ import { createShopAppState } from "./shopAppState.js";
 const wallet = document.getElementById("shop-wallet");
 const walletLoader = document.getElementById("shop-wallet-loader");
 const items = document.getElementById("shop-items");
+const loadMoreButton = document.getElementById("shop-load-more");
 const emptyState = document.getElementById("shop-empty-state");
 const inventoryCount = document.getElementById("shop-inventory-count");
 const sectionTabs = document.querySelectorAll("[data-shop-section]");
@@ -41,6 +42,7 @@ const filters = createShopFilterController({
 const renderShop = createShopRenderer({
   elements: {
     items,
+    loadMoreButton,
     emptyState,
     inventoryCount,
     sectionTabs,

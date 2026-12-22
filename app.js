@@ -17,6 +17,7 @@ const {
   routeDependencies,
 } = composition;
 app.locals.appVersion = appVersion;
+app.locals.snowEnabled = process.env.SNOW === "true";
 const publicJsDirectory = path.join(__dirname, "public", "js");
 const collectPublicJsFiles = (directory) =>
   fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {

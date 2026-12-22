@@ -175,9 +175,7 @@
   font-size: 0.75em;
   line-height: 1.4;
   padding: 0.75em 1.25em;
-  transition:
-    background-color 150ms ease,
-    transform 150ms ease;
+  transition: background-color 150ms ease;
 }
 .shop-tab:hover {
   background-color: #f3f4f6;
@@ -186,7 +184,6 @@
   background-color: #facc15;
   border-color: #eab308;
   color: #111827;
-  transform: scale(1.04);
 }
 #shop-inventory-count {
   color: white;
@@ -612,9 +609,14 @@
   border-radius: 0.55em;
   color: white !important;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
   font-size: 0.65em;
+  height: 3em;
+  justify-content: center;
   line-height: 1.5;
-  min-height: 3em;
+  margin-top: auto;
   padding: 0.65em 0.5em;
   transition:
     background-color 150ms ease,
@@ -642,6 +644,23 @@
   font-size: 0.9em;
   padding: 2.5em 0;
   text-align: center;
+}
+.shop-load-more {
+  background-color: white;
+  border: 2px solid #e5e7eb;
+  color: #111827;
+  border-radius: 2em;
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  margin: 1.5em auto;
+  padding: 0.75em 1.5em;
+}
+.shop-load-more[hidden] {
+  display: none;
+}
+.shop-load-more:hover {
+  background-color: #f3f4f6;
 }
 @media (min-width: 520px) {
   .shop-grid {

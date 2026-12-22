@@ -95,6 +95,7 @@ export function initializeAuthRateLimit(loginButton) {
 
   return {
     applyAccountRateLimit,
+    showToast: showRateLimitToast,
     isAccountModificationRateLimit(error) {
       return (
         error.response?.status === 429 &&

@@ -4,7 +4,7 @@
     title: "Rankings",
     modules: ["base", "ranking", "responsive", "music-player"]
   }) %>
-  <body class="ranking-page" style="--page-background-image: url(&quot;<%= bg %>&quot;)">
+  <body class="ranking-page" data-snow="<%= snowEnabled %>" style="--page-background-image: url(&quot;<%= bg %>&quot;)">
         <%- include("partials/topnav") %>
     <div id="container" role="main">
       <div id="logo" class="fadeIn">

@@ -3,9 +3,12 @@ import {
   sortShopItems,
 } from "./shopCollection.js";
 
+const SHOP_PAGE_SIZE = 60;
+
 export function createShopRenderer({ elements, getState, filters, getPokedollars, shopFields }) {
   const {
     items,
+    loadMoreButton,
     emptyState,
     inventoryCount,
     sectionTabs,
@@ -43,6 +46,8 @@ export function createShopRenderer({ elements, getState, filters, getPokedollars
 
   const itemViews = new Map();
   const shopItems = Array.from(items.querySelectorAll(".shop-item"));
+  let displayLimit = SHOP_PAGE_SIZE;
+  let previousViewSignature = null;
 
   function getItemView(item) {
     if (!itemViews.has(item)) {
@@ -125,6 +130,19 @@ export function createShopRenderer({ elements, getState, filters, getPokedollars
     });
 
     const searchQuery = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    const viewSignature = JSON.stringify([
+      activeSection,
+      searchQuery,
+      favoritesOnly,
+      filters.activeSort,
+      filters.discountOnlyActive,
+      filters.inventoryCategory,
+      favorites.map(({ type, itemId }) => [type, itemId]),
+    ]);
+    if (viewSignature !== previousViewSignature) {
+      displayLimit = SHOP_PAGE_SIZE;
+      previousViewSignature = viewSignature;
+    }
     const pokedollars = getPokedollars();
     let visibleCount = 0;
     shopItems.forEach((item) => {
@@ -276,6 +294,9 @@ export function createShopRenderer({ elements, getState, filters, getPokedollars
     if (activeSection === "inventory") {
       orderedItems = orderShopInventory(orderedItems);
     }
+    orderedItems.forEach((item, index) => {
+      item.hidden = index >= displayLimit;
+    });
     if (activeSort === "default" && activeSection !== "inventory") {
       shopItems.forEach((item) => {
         if (item.style.order) item.style.order = "";
@@ -288,6 +309,11 @@ export function createShopRenderer({ elements, getState, filters, getPokedollars
     }
 
     emptyState.hidden = visibleCount > 0;
+    if (loadMoreButton) {
+      const hasMoreItems = visibleCount > displayLimit;
+      loadMoreButton.hidden = !hasMoreItems;
+      loadMoreButton.textContent = "Load more";
+    }
     if (visibleCount === 0) {
       if (searchQuery) {
         emptyState.textContent = "No items match your search.";
@@ -304,6 +330,11 @@ export function createShopRenderer({ elements, getState, filters, getPokedollars
       }
     }
   }
+
+  loadMoreButton?.addEventListener("click", () => {
+    displayLimit += SHOP_PAGE_SIZE;
+    renderShop();
+  });
 
   return renderShop;
 }

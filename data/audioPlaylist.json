@@ -1,625 +1,688 @@
 [
   {
+    "filename": "0-01. Don't Ever Forget.opus",
+    "title": "Don't Ever Forget",
+    "album": "Pokémon Mystery Dungeon: Explorers of Sky",
+    "loopStart": 63.457125,
+    "loopEnd": 111.452729
+  },
+  {
+    "filename": "0-02. On the Beach at Dusk.opus",
+    "title": "On the Beach at Dusk",
+    "album": "Pokémon Mystery Dungeon: Explorers of Sky",
+    "loopStart": 79.332146,
+    "loopEnd": 144.784979
+  },
+  {
+    "filename": "0-03. Heartwarming.opus",
+    "title": "Heartwarming",
+    "album": "Pokémon Mystery Dungeon: Explorers of Sky",
+    "loopStart": 53.354583,
+    "loopEnd": 114.269896
+  },
+  {
+    "filename": "0-04. Time Gear.opus",
+    "title": "Time Gear",
+    "album": "Pokémon Mystery Dungeon: Explorers of Sky",
+    "loopStart": 2.457,
+    "loopEnd": 119.656333
+  },
+  {
+    "filename": "0-05. Through the Sea of Time.opus",
+    "title": "Through the Sea of Time",
+    "album": "Pokémon Mystery Dungeon: Explorers of Sky",
+    "loopStart": 15.55225,
+    "loopEnd": 60.547167
+  },
+  {
+    "filename": "0-06. Wigglytuff's Guild.opus",
+    "title": "Wigglytuff's Guild",
+    "album": "Pokémon Mystery Dungeon: Explorers of Sky",
+    "loopStart": 27.484958,
+    "loopEnd": 100.210396
+  },
+  {
+    "filename": "0-07. Pokemon Exploration Team Theme.opus",
+    "title": "Pokemon Exploration Team Theme",
+    "album": "Pokémon Mystery Dungeon: Explorers of Sky",
+    "loopStart": 49.75025,
+    "loopEnd": 77.2685
+  },
+  {
+    "filename": "0-08. Top Menu Theme.opus",
+    "title": "Top Menu Theme",
+    "album": "Pokémon Mystery Dungeon: Explorers of Sky",
+    "loopStart": 16.116083,
+    "loopEnd": 43.812896
+  },
+  {
+    "filename": "0-09. Treasure Town.opus",
+    "title": "Treasure Town",
+    "album": "Pokémon Mystery Dungeon: Explorers of Sky",
+    "loopStart": 55.619375,
+    "loopEnd": 94.685729
+  },
+  {
     "filename": "1-01. Opening.opus",
     "title": "Opening",
     "album": "Pokémon Red/Green",
-    "loopStart": 16.924,
-    "loopEnd": 103.797
+    "loopStart": 55.673,
+    "loopEnd": 99.080333
   },
   {
     "filename": "1-02. Theme Of Pallet Town.opus",
     "title": "Theme Of Pallet Town",
     "album": "Pokémon Red/Green",
-    "loopStart": 0.8867,
-    "loopEnd": 33.0849
+    "loopStart": 10.190333,
+    "loopEnd": 42.340667
   },
   {
     "filename": "1-04. Oak's Laboratory.opus",
     "title": "Oak's Laboratory",
     "album": "Pokémon Red/Green",
-    "loopStart": 0.941,
-    "loopEnd": 29.99
+    "loopStart": 4.446583,
+    "loopEnd": 32.584583
   },
   {
     "filename": "1-04. Twinleaf Town (Day).opus",
     "title": "Twinleaf Town (Day)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 0.341,
-    "loopEnd": 150.386
+    "loopStart": 23.579979,
+    "loopEnd": 98.595396
   },
   {
     "filename": "1-05. Littleroot Town.opus",
     "title": "Littleroot Town",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 0.32,
-    "loopEnd": 54.626
+    "loopStart": 21.168979,
+    "loopEnd": 74.722271
   },
   {
     "filename": "1-06. Birch Pokémon Lab.opus",
     "title": "Birch Pokémon Lab",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 0.382,
-    "loopEnd": 29.016
+    "loopStart": 5.140417,
+    "loopEnd": 34.058937
   },
   {
     "filename": "1-06. Road to Viridian City – From Pallet.opus",
     "title": "Road to Viridian City – From Pallet",
     "album": "Pokémon Red/Green",
-    "loopStart": 0.811,
-    "loopEnd": 46.627
+    "loopStart": 16.584917,
+    "loopEnd": 39.504896
   },
   {
     "filename": "1-06. Welcome to the World of Pokémon!.opus",
     "title": "Welcome to the World of Pokémon!",
     "album": "Pokémon Black/White",
-    "loopStart": 0.502,
-    "loopEnd": 67.396
+    "loopStart": 13.892792,
+    "loopEnd": 47.129625
   },
   {
     "filename": "1-08. Nuvema Town.opus",
     "title": "Nuvema Town",
     "album": "Pokémon Black/White",
-    "loopStart": 0.498,
-    "loopEnd": 91.478
+    "loopStart": 14.959146,
+    "loopEnd": 56.348833
   },
   {
     "filename": "1-09. Battle! (Cheren  -  Bianca).opus",
     "title": "Battle! (Cheren  -  Bianca)",
     "album": "Pokémon Black/White",
-    "loopStart": 14.258,
-    "loopEnd": 90.604
+    "loopStart": 48.575875,
+    "loopEnd": 86.766917
   },
   {
     "filename": "1-09. Theme Of Pewter City.opus",
     "title": "Theme Of Pewter City",
     "album": "Pokémon Red/Green",
-    "loopStart": 0.686,
-    "loopEnd": 115.991
+    "loopStart": 8.177917,
+    "loopEnd": 66.059792
   },
   {
     "filename": "1-11. Battle! (Wild Pokémon).opus",
     "title": "Battle! (Wild Pokémon)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 13.3,
-    "loopEnd": 70.932
+    "loopStart": 13.990146,
+    "loopEnd": 128.795042
   },
   {
     "filename": "1-12. Juniper Pokémon Lab.opus",
     "title": "Juniper Pokémon Lab",
     "album": "Pokémon Black/White",
-    "loopStart": 0.323,
-    "loopEnd": 91.484
+    "loopStart": 17.489458,
+    "loopEnd": 62.973854
   },
   {
     "filename": "1-15. Battle (VS Trainer).opus",
     "title": "Battle (VS Trainer)",
     "album": "Pokémon Red/Green",
-    "loopStart": 14.742,
-    "loopEnd": 97.688
+    "loopStart": 70.064667,
+    "loopEnd": 153.056854
   },
   {
     "filename": "1-16. Battle! (Wild Pokémon).opus",
     "title": "Battle! (Wild Pokémon)",
     "album": "Pokémon Black/White",
-    "loopStart": 13.186,
-    "loopEnd": 63.723
+    "loopStart": 39.830125,
+    "loopEnd": 90.36775
   },
   {
     "filename": "1-17. Battle! (Trainer Battle).opus",
     "title": "Battle! (Trainer Battle)",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 12.601,
-    "loopEnd": 112.41
+    "loopStart": 44.259417,
+    "loopEnd": 122.152187
   },
   {
     "filename": "1-17. Mt. Moon.opus",
     "title": "Mt. Moon",
     "album": "Pokémon Red/Green",
-    "loopStart": 0.809,
-    "loopEnd": 84.212
+    "loopStart": 2.684354,
+    "loopEnd": 86.132063
   },
   {
     "filename": "1-18. Road to Cerulean – From Mt. Moon.opus",
     "title": "Road to Cerulean – From Mt. Moon",
     "album": "Pokémon Red/Green",
-    "loopStart": 5.662,
-    "loopEnd": 72.523
+    "loopStart": 13.488479,
+    "loopEnd": 58.108917
   },
   {
     "filename": "1-18. The Pokémon Lab.opus",
     "title": "The Pokémon Lab",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 4.203,
-    "loopEnd": 132.313
+    "loopStart": 60.127417,
+    "loopEnd": 124.182521
   },
   {
     "filename": "1-19. Accumula Town.opus",
     "title": "Accumula Town",
     "album": "Pokémon Black/White",
-    "loopStart": 0.489,
-    "loopEnd": 43.374
+    "loopStart": 30.161333,
+    "loopEnd": 64.457896
   },
   {
     "filename": "1-19. Theme Of Cerulean City.opus",
     "title": "Theme Of Cerulean City",
     "album": "Pokémon Red/Green",
-    "loopStart": 3.385,
-    "loopEnd": 62.851
+    "loopStart": 32.827417,
+    "loopEnd": 62.555937
   },
   {
     "filename": "1-20. Petalburg City.opus",
     "title": "Petalburg City",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 2.34,
-    "loopEnd": 32.932
+    "loopStart": 25.334667,
+    "loopEnd": 55.945854
   },
   {
     "filename": "1-20. Pokémon Gym.opus",
     "title": "Pokémon Gym",
     "album": "Pokémon Red/Green",
-    "loopStart": 0.683,
-    "loopEnd": 31.934
+    "loopStart": 11.1505,
+    "loopEnd": 38.884271
   },
   {
     "filename": "1-21. To Bill's House – From Cerulean.opus",
     "title": "To Bill's House – From Cerulean",
     "album": "Pokémon Red/Green",
-    "loopStart": 0.742,
-    "loopEnd": 38.911
+    "loopStart": 19.007396,
+    "loopEnd": 38.107563
   },
   {
     "filename": "1-23. Theme Of Vermillion City.opus",
     "title": "Theme Of Vermillion City",
     "album": "Pokémon Red/Green",
-    "loopStart": 0.663,
-    "loopEnd": 47.826
+    "loopStart": 17.715417,
+    "loopEnd": 41.227042
   },
   {
     "filename": "1-25. Battle! (Team Aqua - Team Magma).opus",
     "title": "Battle! (Team Aqua - Team Magma)",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 12.499,
-    "loopEnd": 101.712
+    "loopStart": 36.529583,
+    "loopEnd": 125.698667
   },
   {
     "filename": "1-25. Road to Lavender Town – From Vermillion.opus",
     "title": "Road to Lavender Town – From Vermillion",
     "album": "Pokémon Red/Green",
-    "loopStart": 4.102,
-    "loopEnd": 34.38
+    "loopStart": 34.5585,
+    "loopEnd": 64.304104
   },
   {
     "filename": "1-26. Battle! (Trainer).opus",
     "title": "Battle! (Trainer)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 13.347,
-    "loopEnd": 96.974
+    "loopStart": 58.320333,
+    "loopEnd": 141.816917
   },
   {
     "filename": "1-27. Rustboro City.opus",
     "title": "Rustboro City",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 0.42,
-    "loopEnd": 61.48
+    "loopStart": 24.7015,
+    "loopEnd": 84.951083
   },
   {
     "filename": "1-28. Battle (VS Gym Leader).opus",
     "title": "Battle (VS Gym Leader)",
     "album": "Pokémon Red/Green",
-    "loopStart": 13.87,
-    "loopEnd": 58.284
+    "loopStart": 33.685708,
+    "loopEnd": 78.100333
   },
   {
     "filename": "1-30. Battle! (Trainer).opus",
     "title": "Battle! (Trainer)",
     "album": "Pokémon Black/White",
-    "loopStart": 14.19,
-    "loopEnd": 109.665
+    "loopStart": 46.379583,
+    "loopEnd": 141.859875
   },
   {
     "filename": "1-33. Theme of Celadon City.opus",
     "title": "Theme of Celadon City",
     "album": "Pokémon Red/Green",
-    "loopStart": 0.811,
-    "loopEnd": 31.43
+    "loopStart": 32.469917,
+    "loopEnd": 61.398438
   },
   {
     "filename": "1-35. Cycling.opus",
     "title": "Cycling",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 0.418,
-    "loopEnd": 49.324
+    "loopStart": 20.2885,
+    "loopEnd": 69.190125
   },
   {
     "filename": "1-37. Battle! (Rival).opus",
     "title": "Battle! (Rival)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 13.491,
-    "loopEnd": 65.96
+    "loopStart": 31.786917,
+    "loopEnd": 84.258792
   },
   {
     "filename": "1-38. Battle! (Team Plasma).opus",
     "title": "Battle! (Team Plasma)",
     "album": "Pokémon Black/White",
-    "loopStart": 13.608,
-    "loopEnd": 96.607
+    "loopStart": 86.953812,
+    "loopEnd": 169.999083
   },
   {
     "filename": "1-42. Victory Road.opus",
     "title": "Victory Road",
     "album": "Pokémon Red/Green",
-    "loopStart": 30.784,
-    "loopEnd": 57.326
+    "loopStart": 20.230667,
+    "loopEnd": 46.752375
   },
   {
     "filename": "1-43. Last Battle (VS Rival).opus",
     "title": "Last Battle (VS Rival)",
     "album": "Pokémon Red/Green",
-    "loopStart": 14.953,
-    "loopEnd": 75.577
+    "loopStart": 56.455562,
+    "loopEnd": 116.944771
   },
   {
     "filename": "1-44. Hall of Fame.opus",
     "title": "Hall of Fame",
     "album": "Pokémon Red/Green",
-    "loopStart": 0.83,
-    "loopEnd": 23.335
+    "loopStart": 25.555563,
+    "loopEnd": 48.062292
   },
   {
     "filename": "1-46. Mt. Chimney.opus",
     "title": "Mt. Chimney",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 4.339,
-    "loopEnd": 48.022
+    "loopStart": 29.206229,
+    "loopEnd": 72.938771
   },
   {
     "filename": "1-49. Pokémon Gym.opus",
     "title": "Pokémon Gym",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 0.408,
-    "loopEnd": 34.48
+    "loopStart": 2.12125,
+    "loopEnd": 36.011063
   },
   {
     "filename": "1-50. Battle! (Gym Leader).opus",
     "title": "Battle! (Gym Leader)",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 12.738,
-    "loopEnd": 76.308
+    "loopStart": 29.848437,
+    "loopEnd": 93.778688
   },
   {
     "filename": "1-52. Nacrene City.opus",
     "title": "Nacrene City",
     "album": "Pokémon Black/White",
-    "loopStart": 8.993,
-    "loopEnd": 96.888
+    "loopStart": 95.041479,
+    "loopEnd": 182.936625
   },
   {
     "filename": "1-55. Battle! (Gym Leader).opus",
     "title": "Battle! (Gym Leader)",
     "album": "Pokémon Black/White",
-    "loopStart": 5.993,
-    "loopEnd": 90.579
+    "loopStart": 67.980354,
+    "loopEnd": 141.632646
   },
   {
     "filename": "2-01. Pokémon Gym.opus",
     "title": "Pokémon Gym",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 10.325,
-    "loopEnd": 58.35
+    "loopStart": 54.950833,
+    "loopEnd": 102.963104
   },
   {
     "filename": "2-02. Battle! (Gym Leader).opus",
     "title": "Battle! (Gym Leader)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 13.815,
-    "loopEnd": 92.498
+    "loopStart": 16.092667,
+    "loopEnd": 173.458479
   },
   {
     "filename": "2-02. Skyarrow Bridge.opus",
     "title": "Skyarrow Bridge",
     "album": "Pokémon Black/White",
-    "loopStart": 4.743,
-    "loopEnd": 72.128
+    "loopStart": 13.398771,
+    "loopEnd": 47.088792
   },
   {
     "filename": "2-03. Castelia City.opus",
     "title": "Castelia City",
     "album": "Pokémon Black/White",
-    "loopStart": 0.729,
-    "loopEnd": 51.267
+    "loopStart": 45.512083,
+    "loopEnd": 96.049771
   },
   {
     "filename": "2-07. Floaroma Town (Day).opus",
     "title": "Floaroma Town (Day)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 3.872,
-    "loopEnd": 71.703
+    "loopStart": 38.240479,
+    "loopEnd": 106.650292
   },
   {
     "filename": "2-07. Lilycove City.opus",
     "title": "Lilycove City",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 0.455,
-    "loopEnd": 56.603
+    "loopStart": 3.902625,
+    "loopEnd": 60.050792
   },
   {
     "filename": "2-08. Nimbasa City.opus",
     "title": "Nimbasa City",
     "album": "Pokémon Black/White",
-    "loopStart": 0.504,
-    "loopEnd": 55.635
+    "loopStart": 8.819271,
+    "loopEnd": 75.339708
   },
   {
     "filename": "2-09. Bicycle.opus",
     "title": "Bicycle",
     "album": "Pokémon Black/White",
-    "loopStart": 16.263,
-    "loopEnd": 56.718
+    "loopStart": 39.645625,
+    "loopEnd": 80.076729
   },
   {
     "filename": "2-11. Battle! (Brendan-May).opus",
     "title": "Battle! (Brendan-May)",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 12.799,
-    "loopEnd": 65.667
+    "loopStart": 19.593979,
+    "loopEnd": 72.461896
   },
   {
     "filename": "2-13. Battle! (N).opus",
     "title": "Battle! (N)",
     "album": "Pokémon Black/White",
-    "loopStart": 18.08,
-    "loopEnd": 72.938
+    "loopStart": 68.582,
+    "loopEnd": 123.264188
   },
   {
     "filename": "2-13. Battle! (Team Galactic).opus",
     "title": "Battle! (Team Galactic)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 13.487,
-    "loopEnd": 76.11
+    "loopStart": 66.608917,
+    "loopEnd": 129.231875
   },
   {
     "filename": "2-22. Battle! (Team Aqua-Team Magma Leaders).opus",
     "title": "Battle! (Team Aqua-Team Magma Leaders)",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 14.134,
-    "loopEnd": 70.11
+    "loopStart": 38.993229,
+    "loopEnd": 95.057708
   },
   {
     "filename": "2-24. The Underground.opus",
     "title": "The Underground",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 10.041,
-    "loopEnd": 82.088
+    "loopStart": 10.457146,
+    "loopEnd": 154.486646
   },
   {
     "filename": "2-26. Bicycle.opus",
     "title": "Bicycle",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 1.554,
-    "loopEnd": 72.079
+    "loopStart": 28.491375,
+    "loopEnd": 99.016229
   },
   {
     "filename": "2-29. Battle! (Super-Ancient Pokémon).opus",
     "title": "Battle! (Super-Ancient Pokémon)",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 10.104,
-    "loopEnd": 49.449
+    "loopStart": 26.252667,
+    "loopEnd": 65.598542
   },
   {
     "filename": "2-31. Hearthome City (Day).opus",
     "title": "Hearthome City (Day)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 6.167,
-    "loopEnd": 60.579
+    "loopStart": 55.812875,
+    "loopEnd": 110.225104
   },
   {
     "filename": "2-38. Battle! (Regirock-Regice-Registeel).opus",
     "title": "Battle! (Regirock-Regice-Registeel)",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 21.44,
-    "loopEnd": 51.697
+    "loopStart": 33.563563,
+    "loopEnd": 63.687771
   },
   {
     "filename": "2-39. The Trick House.opus",
     "title": "The Trick House",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 2.16,
-    "loopEnd": 44.622
+    "loopStart": 9.688271,
+    "loopEnd": 52.214042
   },
   {
     "filename": "2-42. Victory Road.opus",
     "title": "Victory Road",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 3.053,
-    "loopEnd": 48.059
+    "loopStart": 22.026,
+    "loopEnd": 66.991521
   },
   {
     "filename": "2-43. Driftveil City.opus",
     "title": "Driftveil City",
     "album": "Pokémon Black/White",
-    "loopStart": 2.955,
-    "loopEnd": 42.171
+    "loopStart": 4.663167,
+    "loopEnd": 82.915458
   },
   {
     "filename": "2-45. Battle! (Elite Four).opus",
     "title": "Battle! (Elite Four)",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 11.71,
-    "loopEnd": 62.385
+    "loopStart": 28.074562,
+    "loopEnd": 78.749604
   },
   {
     "filename": "2-47. Battle! (Steven).opus",
     "title": "Battle! (Steven)",
     "album": "Pokémon Ruby/Sapphire",
-    "loopStart": 11.774,
-    "loopEnd": 66.347
+    "loopStart": 27.710396,
+    "loopEnd": 82.268
   },
   {
     "filename": "2-50. Mistralton City.opus",
     "title": "Mistralton City",
     "album": "Pokémon Black/White",
-    "loopStart": 0.793,
-    "loopEnd": 77.998
+    "loopStart": 58.690917,
+    "loopEnd": 135.792167
   },
   {
     "filename": "3-04. Dragonspiral Tower.opus",
     "title": "Dragonspiral Tower",
     "album": "Pokémon Black/White",
-    "loopStart": 17.08,
-    "loopEnd": 68.33
+    "loopStart": 68.799396,
+    "loopEnd": 119.967375
   },
   {
     "filename": "3-04. Solaceon Town (Day).opus",
     "title": "Solaceon Town (Day)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 4.483,
-    "loopEnd": 53.079
+    "loopStart": 11.550083,
+    "loopEnd": 60.131792
   },
   {
     "filename": "3-10. Battle! (Legendary Pokémon).opus",
     "title": "Battle! (Legendary Pokémon)",
     "album": "Pokémon Black/White",
-    "loopStart": 48.074,
-    "loopEnd": 136.808
+    "loopStart": 92.203104,
+    "loopEnd": 180.937292
   },
   {
     "filename": "3-22. Canalave City (Day).opus",
     "title": "Canalave City (Day)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 4.771,
-    "loopEnd": 78.851
+    "loopStart": 35.547146,
+    "loopEnd": 109.609021
   },
   {
     "filename": "3-22. Victory Road.opus",
     "title": "Victory Road",
     "album": "Pokémon Black/White",
-    "loopStart": 0.821,
-    "loopEnd": 51.039
+    "loopStart": 2.054958,
+    "loopEnd": 102.54675
   },
   {
     "filename": "3-24. The Pokémon League.opus",
     "title": "The Pokémon League",
     "album": "Pokémon Black/White",
-    "loopStart": 0.506,
-    "loopEnd": 36.514
+    "loopStart": 23.833479,
+    "loopEnd": 59.841708
   },
   {
     "filename": "3-25. Battle! (Elite Four).opus",
     "title": "Battle! (Elite Four)",
     "album": "Pokémon Black/White",
-    "loopStart": 25.712,
-    "loopEnd": 99.038
+    "loopStart": 84.699354,
+    "loopEnd": 157.984479
   },
   {
     "filename": "3-28. N's Castle.opus",
     "title": "N's Castle",
     "album": "Pokémon Black/White",
-    "loopStart": 6.046,
-    "loopEnd": 52.225
+    "loopStart": 37.432104,
+    "loopEnd": 83.598938
   },
   {
     "filename": "3-30. Battle! (Team Galactic Boss).opus",
     "title": "Battle! (Team Galactic Boss)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 105.995,
-    "loopEnd": 221.217
+    "loopStart": 42.985333,
+    "loopEnd": 158.207521
   },
   {
     "filename": "3-33. Decisive Battle! (N).opus",
     "title": "Decisive Battle! (N)",
     "album": "Pokémon Black/White",
-    "loopStart": 17.061,
-    "loopEnd": 104.369
+    "loopStart": 82.707292,
+    "loopEnd": 169.883521
   },
   {
     "filename": "3-35. Battle! (Ghetsis).opus",
     "title": "Battle! (Ghetsis)",
     "album": "Pokémon Black/White",
-    "loopStart": 92.747,
-    "loopEnd": 216.562
+    "loopStart": 99.040583,
+    "loopEnd": 222.860625
   },
   {
     "filename": "4-01. Mt. Coronet.opus",
     "title": "Mt. Coronet",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 67.306,
-    "loopEnd": 149.809
+    "loopStart": 9.867917,
+    "loopEnd": 174.891667
   },
   {
     "filename": "4-05. Battle! (Dialga  -  Palkia).opus",
     "title": "Battle! (Dialga  -  Palkia)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 117.775,
-    "loopEnd": 255.769
+    "loopStart": 29.202167,
+    "loopEnd": 167.230354
   },
   {
     "filename": "4-06. Lake Caverns.opus",
     "title": "Lake Caverns",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 24.239,
-    "loopEnd": 72.249
+    "loopStart": 27.043312,
+    "loopEnd": 75.053396
   },
   {
     "filename": "4-07. Battle! (Azelf  -  Mesprit  -  Uxie).opus",
     "title": "Battle! (Azelf  -  Mesprit  -  Uxie)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 58.465,
-    "loopEnd": 146.228
+    "loopStart": 52.601,
+    "loopEnd": 140.36475
   },
   {
     "filename": "4-08. Sunyshore City (Day).opus",
     "title": "Sunyshore City (Day)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 51.217,
-    "loopEnd": 126.453
+    "loopStart": 73.063083,
+    "loopEnd": 148.302583
   },
   {
     "filename": "4-21. Victory Road.opus",
     "title": "Victory Road",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 0.425,
-    "loopEnd": 30.431
+    "loopStart": 7.684563,
+    "loopEnd": 37.690708
   },
   {
     "filename": "4-25. Decisive Battle! (Pokémon League).opus",
     "title": "Decisive Battle! (Pokémon League)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 74.119,
-    "loopEnd": 147.929
+    "loopStart": 48.173417,
+    "loopEnd": 121.903104
   },
   {
     "filename": "4-27. Battle! (Elite Four).opus",
     "title": "Battle! (Elite Four)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 13.7,
-    "loopEnd": 92.383
+    "loopStart": 16.238521,
+    "loopEnd": 173.604062
   },
   {
     "filename": "4-29. Champion Cynthia.opus",
     "title": "Champion Cynthia",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 5.402,
-    "loopEnd": 40.992
+    "loopStart": 22.396563,
+    "loopEnd": 58.051375
   },
   {
     "filename": "4-30. Battle! (Champion).opus",
     "title": "Battle! (Champion)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 13.2,
-    "loopEnd": 90.221
+    "loopStart": 70.235083,
+    "loopEnd": 147.256625
   },
   {
     "filename": "4-32. Hall of Fame.opus",
     "title": "Hall of Fame",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 4.631,
-    "loopEnd": 68.701
+    "loopStart": 53.787542,
+    "loopEnd": 117.837271
   },
   {
     "filename": "5-17. Battle! (Giratina).opus",
     "title": "Battle! (Giratina)",
     "album": "Pokémon Diamond/Pearl",
-    "loopStart": 20.135,
-    "loopEnd": 123.61
+    "loopStart": 126.551958,
+    "loopEnd": 229.581979
   }
 ]

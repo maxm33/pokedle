@@ -1,4 +1,5 @@
 const { getBearerToken, verifyAuthToken } = require("../lib/authTokens");
+const { containsUsernameProfanity } = require("../lib/profanityFilter");
 
 function registerUserRoutes(app, dependencies) {
   const {
@@ -90,6 +91,8 @@ function registerUserRoutes(app, dependencies) {
       return res
         .status(400)
         .send({ error: "Username must be between 1 and 16 characters" });
+    if (containsUsernameProfanity(username))
+      return res.status(400).send({ error: "Username cannot contain profanity" });
 
     try {
       const userRef = firestore.collection("users").doc(authenticatedUid);

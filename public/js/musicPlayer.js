@@ -134,6 +134,10 @@ if (player) {
     });
   }
 
+  function clearMediaSessionPositionState() {
+    mediaSession?.setPositionState?.();
+  }
+
   function setMediaSessionActionHandler(action, handler) {
     if (!mediaSession?.setActionHandler) {
       return;
@@ -159,6 +163,32 @@ if (player) {
     loopCheckAudio = null;
   }
 
+  function prepareLoopAudio(audioElement, track) {
+    const sourceUrl = new URL(
+      `${audioTrackBaseUrl}${encodeURIComponent(track.filename)}`,
+      document.baseURI,
+    ).href;
+    const prepare = () => {
+      if (
+        !repeatCurrentTrack ||
+        shuffledTracks[currentTrackIndex] !== track ||
+        audioElement === audio ||
+        audioElement.currentSrc !== sourceUrl ||
+        audioElement.readyState < 1
+      ) {
+        return;
+      }
+
+      audioElement.currentTime = track.loopStart;
+    };
+
+    if (audioElement.readyState >= 1) {
+      prepare();
+    } else {
+      audioElement.addEventListener("loadedmetadata", prepare, { once: true });
+    }
+  }
+
   function checkLoopBoundary(audioElement) {
     const track = shuffledTracks[currentTrackIndex];
     if (
@@ -172,7 +202,40 @@ if (player) {
       return false;
     }
 
-    audioElement.currentTime = track.loopStart;
+    const standbyAudio =
+      audioElement === primaryAudio ? preloadAudio : primaryAudio;
+    if (
+      standbyAudio.currentSrc === audioElement.currentSrc &&
+      standbyAudio.readyState >= 2 &&
+      !standbyAudio.seeking &&
+      Math.abs(standbyAudio.currentTime - track.loopStart) < 0.05
+    ) {
+      const loadId = trackLoadId;
+      audio = standbyAudio;
+      standbyAudio.volume = Number(volumeSlider.value);
+      standbyAudio.muted = isMuted;
+      standbyAudio.play().then(
+        () => {
+          if (audio === standbyAudio && loadId === trackLoadId) {
+            audioElement.pause();
+            prepareLoopAudio(audioElement, track);
+          }
+        },
+        (error) => {
+          if (audio !== standbyAudio || loadId !== trackLoadId) {
+            return;
+          }
+
+          console.error("Music loop playback could not start.", error);
+          audio = audioElement;
+          audioElement.currentTime = track.loopStart;
+          updatePlayButton();
+          savePlaybackState(true, track.loopStart);
+        },
+      );
+    } else {
+      audioElement.currentTime = track.loopStart;
+    }
     savePlaybackState(true, track.loopStart);
     return true;
   }
@@ -728,6 +791,7 @@ if (player) {
     resetOakDance();
     currentTrackIndex = (index + shuffledTracks.length) % shuffledTracks.length;
     const track = shuffledTracks[currentTrackIndex];
+    clearMediaSessionPositionState();
     updateMediaSessionMetadata(track);
     oakDanceTrackActive = track.filename === oakDanceTrackFilename;
     const loadId = ++trackLoadId;
@@ -772,6 +836,7 @@ if (player) {
         resumeTime > 0 && Number.isFinite(duration)
           ? Math.min(resumeTime, Math.max(0, duration - 0.1))
           : resumeTime;
+      updateMediaSessionMetadata(track);
       scheduleOakDance(duration, seekTime);
       targetAudio.currentTime = seekTime;
       updateMediaSessionPositionState();
@@ -818,11 +883,17 @@ if (player) {
     targetAudio.volume = Number(volumeSlider.value);
     targetAudio.muted = isMuted;
     if (targetAudio.src === sourceUrl && !targetAudio.error) {
+      if (repeatCurrentTrack) {
+        prepareLoopAudio(targetAudio, nextTrack);
+      }
       return;
     }
 
     targetAudio.src = source;
     targetAudio.load();
+    if (repeatCurrentTrack) {
+      prepareLoopAudio(targetAudio, nextTrack);
+    }
   }
 
   function shuffleTracks(sourceTracks) {
@@ -978,6 +1049,7 @@ if (player) {
 
       isAudioPlaying = true;
       scheduleLoopCheck(audioElement);
+      updateMediaSessionMetadata(shuffledTracks[currentTrackIndex]);
       updatePlayButton();
       updateMascotPlaybackState();
     });
@@ -1014,7 +1086,6 @@ if (player) {
       }
 
       updateMediaSessionPositionState();
-      const track = shuffledTracks[currentTrackIndex];
       if (
         !audioElement.paused &&
         !audioElement.ended &&

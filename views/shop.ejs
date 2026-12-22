@@ -5,6 +5,7 @@
     modules: ["base", "shop", "profile-account", "responsive", "music-player"]
   }) %>
   <body
+    data-snow="<%= snowEnabled %>"
     style="--page-background-image: url(&quot;<%= bg %>&quot;)"
     data-shop-fields="<%= JSON.stringify(shopFields) %>"
     data-rate-limit-toast="<%= typeof rateLimitToast === 'string' ? rateLimitToast : '' %>"
@@ -265,6 +266,9 @@
         </article>
         <% }); %>
       </div>
+      <button id="shop-load-more" class="shop-load-more" type="button" hidden>
+        Load more
+      </button>
       <p id="shop-empty-state" class="shop-empty-state" hidden></p>
     </main>
     <button

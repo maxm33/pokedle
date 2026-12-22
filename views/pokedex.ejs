@@ -5,6 +5,7 @@
     modules: ["base", "pokedex", "responsive", "music-player"]
   }) %>
   <body
+    data-snow="<%= snowEnabled %>"
     style="--page-background-image: url(&quot;<%= bg %>&quot;)"
     data-rate-limit-toast="<%= typeof rateLimitToast === 'string' ? rateLimitToast : '' %>"
   >
@@ -40,7 +41,38 @@
                 src="/public/images/sprites/unknown.webp"
                 alt=""
               />
+              <span class="dex-shiny-sparkles" aria-hidden="true">
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+              </span>
               <span id="dex-new" class="dex-new" hidden>NEW</span>
+              <div
+                id="dex-shiny-toggle"
+                class="dex-variant-toggle"
+                role="group"
+                aria-label="Sprite variant"
+                hidden
+              >
+                <button
+                  id="dex-base-toggle"
+                  type="button"
+                  aria-label="Show base sprite"
+                  aria-pressed="true"
+                >
+                  BASE
+                </button>
+                <button
+                  id="dex-shiny-toggle-button"
+                  type="button"
+                  aria-label="Show shiny sprite"
+                  aria-pressed="false"
+                >
+                  ✦ SHINY
+                </button>
+              </div>
             </div>
           </div>
           <nav class="dex-navigation" aria-label="Pokémon navigation">
@@ -56,7 +88,9 @@
               <a id="dex-pokemon-link"></a>
             </h1>
             <p id="dex-generation" class="dex-generation"></p>
-            <p id="dex-description" class="dex-description"></p>
+            <p id="dex-description" class="dex-description">
+              <span id="dex-description-text"></span>
+            </p>
             <div class="dex-record">
               <p><strong>Status:</strong> <span id="dex-status"></span></p>
               <p><strong>Guessed:</strong> <span id="dex-guesses"></span></p>
@@ -70,15 +104,6 @@
                 <span id="dex-discovered"></span>
               </p>
             </div>
-            <button
-              id="dex-shiny-toggle"
-              class="dex-shiny-toggle"
-              type="button"
-              hidden
-              aria-pressed="false"
-            >
-              Show shiny sprite
-            </button>
           </div>
           <div class="dex-filter-grid" aria-label="Pokédex filters">
             <label class="dex-filter-button" for="hide-undiscovered">

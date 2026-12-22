@@ -13,6 +13,7 @@
   }) %>
   <body
     class="profile-page<%= hasCustomBackground ? ' profile-has-custom-background' : ''%>"
+    data-snow="<%= snowEnabled %>"
     style="--page-background-image: url(&quot;<%= bg%>&quot;); --profile-default-background-image: url(&quot;<%= defaultBg%>&quot;); --profile-overlay-image: <%= overlay ? 'url(' + overlay + ')' : 'none'%>"
     data-rate-limit-toast="<%= typeof rateLimitToast === 'string' ? rateLimitToast : '' %>"
   >
@@ -115,7 +116,6 @@
         </button>
       </div>
       <form id="profile-name-form" hidden>
-        <p id="profile-name-error" role="alert" aria-live="polite"></p>
         <input
           id="profile-name-input"
           type="text"

@@ -14,7 +14,7 @@
     ],
     preconnect: true
   }) %>
-  <body style="--page-background-image: url(&quot;<%= bg %>&quot;)">
+  <body data-snow="<%= snowEnabled %>" style="--page-background-image: url(&quot;<%= bg %>&quot;)">
         <%- include("partials/topnav") %>
     <%- include("partials/game-mode-nav") %>
     <div id="container" role="main">

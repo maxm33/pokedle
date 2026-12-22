@@ -61,7 +61,8 @@ body {
   margin: 0;
 }
 body::before {
-  background-image: var(--page-background-image);
+  background-image:
+    var(--snow-overlay-image, none), var(--page-background-image);
   background-position: 50%;
   background-repeat: no-repeat;
   background-size: cover;
@@ -74,9 +75,18 @@ body::before {
   width: 100vw;
   z-index: -1;
 }
+body[data-snow="true"] {
+  --snow-overlay-image: url("/public/images/misc/snow_desktop.gif");
+}
+@media (max-width: 670px) {
+  body[data-snow="true"] {
+    --snow-overlay-image: url("/public/images/misc/snow_mobile.gif");
+  }
+}
 @media (min-width: 671px) {
   body.profile-page::before {
-    background-image: var(--profile-default-background-image);
+    background-image:
+      var(--snow-overlay-image, none), var(--profile-default-background-image);
   }
 }
 @supports (height: 100lvh) {
